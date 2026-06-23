@@ -1,0 +1,41 @@
+# ==============================================================================
+# Bharatiya Antariksh Hackathon 2026 (BAH26) - Solar Flare Pipeline Config
+# Phase 1: Data Ingestion, Schema Validation, & Temporal Alignment Matrix
+# ==============================================================================
+
+project:
+  name: "aditya-l1-flare-pipeline"
+  phase: 1
+  version: "1.0.0"
+
+paths:
+  base_dir: "."
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  log_file: "logs/app_metrics.log"
+
+cadence:
+  target_cadence: "1min" # Base alignment window (e.g., '10s', '1min')
+  interpolation_method: "linear" # Strategy for filling standard continuous signals
+  forward_fill_limit_seconds: 60 # Caps forward-fill propagation for minor telemetric dropouts
+
+instruments:
+  solexs:
+    energy_min_kev: 2.0
+    energy_max_kev: 22.0
+    sigma_spike_threshold: 10.0 # Flag rates > 10-sigma variation as cosmic ray anomalies
+    primary_extension: "SCIENCE"
+  hel1os:
+    energy_min_kev: 10.0
+    energy_max_kev: 150.0
+    sigma_spike_threshold: 10.0
+    primary_extension: "RATE_DATA"
+
+noaa_catalog:
+  local_path: "data/raw/noaa_goes_flares.csv"
+  cache_ttl_days: 7
+
+validation:
+  max_gap_allowed_seconds: 300 # Data gaps wider than this are flagged as orbital occultation
+  allow_missing_channels: false
