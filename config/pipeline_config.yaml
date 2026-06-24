@@ -39,3 +39,30 @@ noaa_catalog:
 validation:
   max_gap_allowed_seconds: 300 # Data gaps wider than this are flagged as orbital occultation
   allow_missing_channels: false
+
+# ==============================================================================
+# Bharatiya Antariksh Hackathon 2026 (BAH26) - Solar Flare Pipeline Config
+# Phase 2: Processing & Storage Settings
+# ==============================================================================
+
+processing:
+  solexs_baseline_window: 180 # Minutes for rolling quiet-sun baseline (SoLEXS)
+  helios_baseline_window: 60 # Minutes for rolling quiet-sun baseline (HEL1OS)
+
+  # Peak Detection Logic
+  solexs_peak_options:
+    prominence: 15.0 # Minimum vertical height above baseline
+    width: 10 # Minimum flare duration in samples
+    distance: 20 # Minimum samples between separate peaks
+  helios_peak_options:
+    prominence: 30.0 # Higher threshold for impulsive HXR spikes
+    width: 2
+    distance: 5
+
+  # Boundary Calculation (Sigma thresholds)
+  start_sigma_threshold: 3.0 # Onset defined as 3-sigma above noise
+  end_sigma_threshold: 1.0 # Decay defined as returning to 1-sigma
+
+storage:
+  db_path: "data/catalog/solar_flares_master.db"
+  neupert_window_minutes: 5 # Time window for HXR/SXR peak coincidence

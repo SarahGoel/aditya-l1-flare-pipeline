@@ -29,3 +29,6 @@ logs/*.log
 .venv/
 venv/
 ENV/
+
+# Testing & Cache Artifacts (Added in Phase 2)
+.pytest_cache/
